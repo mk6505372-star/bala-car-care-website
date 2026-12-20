@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BALA CAR CARE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101820;color:white}
+header{background:#080d12;padding:22px;text-align:center;border-bottom:3px solid #f5b400}
+header h1{color:#f5b400;margin:0;font-size:30px}
+header p{margin:8px 0 0}
+.hero{text-align:center;padding:55px 18px;background:linear-gradient(135deg,#172b3a,#080d12)}
+.hero h2{font-size:30px;color:#f5b400}
+button{background:#f5b400;color:#111;border:0;padding:12px 20px;border-radius:6px;font-weight:bold;cursor:pointer}
+section{padding:25px 16px;max-width:900px;margin:auto}
+h2{color:#f5b400}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:#1d2a35;padding:18px;border-radius:9px;text-align:center}
+form{background:#1d2a35;padding:20px;border-radius:10px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:0;border-radius:5px}
+label{font-size:14px}
+.hidden{display:none}
+footer{text-align:center;background:#080d12;padding:25px;color:#ddd}
+a{color:#f5b400}
+.small{font-size:13px;color:#bbb}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BALA CAR CARE</h1>
+<p>CAR WASH • DETAILING • POLISHING</p>
+<p>இது நம்ம கார் கேர்</p>
+</header>
+
+<div class="hero">
+<h2>Welcome to BALA CAR CARE</h2>
+<p>Professional Car & Bike Care Services</p>
+<p>Quality Service. Care You Can Trust.</p>
+<button onclick="document.getElementById('booking').scrollIntoView()">BOOK YOUR SERVICE</button>
+</div>
+
+<section>
+<h2>Our Services</h2>
+<div class="grid">
+<div class="card">🚘<h3>Car Wash</h3></div>
+<div class="card">🏍️<h3>Bike Foam Wash</h3></div>
+<div class="card">✨<h3>Wax Polishing</h3></div>
+<div class="card">💎<h3>Ceramic Protection</h3></div>
+<div class="card">🛞<h3>Alloy Wheel Cleaning</h3></div>
+<div class="card">🧽<h3>Interior Cleaning</h3></div>
+<div class="card">⚙️<h3>Engine Bay Cleaning</h3></div>
+<div class="card">🛡️<h3>Undercoating</h3></div>
+<div class="card">🎨<h3>Vehicle Wrapping</h3></div>
+<div class="card">✨<h3>Car Detailing</h3></div>
+</div>
+</section>
+
+<section id="booking">
+<h2>Customer Booking</h2>
+<form id="bookingForm">
+<label>Your Name</label>
+<input id="customerName" required placeholder="Enter your name">
+
+<label>Mobile Number</label>
+<input id="phone" type="tel" required placeholder="Enter mobile number">
+
+<label>Vehicle Number</label>
+<input id="vehicle" required placeholder="TN XX XX XXXX">
+
+<label>Vehicle Type</label>
+<select id="vehicleType">
+<option>Car</option>
+<option>Bike</option>
+</select>
+
+<label>Select Service</label>
+<select id="service">
+<option>Car Wash</option>
+<option>Bike Foam Wash</option>
+<option>Wax Polishing</option>
+<option>Ceramic Protection</option>
+<option>Alloy Wheel Cleaning</option>
+<option>Interior Cleaning</option>
+<option>Engine Bay Cleaning</option>
+<option>Undercoating</option>
+<option>Vehicle Wrapping</option>
+<option>Car Detailing</option>
+</select>
+
+<label>Booking Date</label>
+<input id="date" type="date" required>
+
+<label>Preferred Time</label>
+<input id="time" type="time" required>
+
+<label>Additional Details</label>
+<textarea id="notes" placeholder="Any special request"></textarea>
+
+<button type="submit">SUBMIT BOOKING</button>
+<p id="bookingMessage" class="small"></p>
+</form>
+</section>
+
+<section>
+<h2>Contact Us</h2>
+<p><b>BALA CAR CARE</b></p>
+<p>No. 4/11B, Pudukkottai Road, Aranthangi, Pudukkottai District, Tamil Nadu – 614616</p>
+<p>Phone: 99949 16609</p>
+<p>Phone: 99404 16609</p>
+<p>Phone: 96770 16609</p>
+<p>Instagram: @balacarcare</p>
+<p>GST No: 33FCKPD6840N1Z9</p>
+</section>
+
+<section>
+<h2>Admin Login</h2>
+<form id="adminForm">
+<label>Admin Email</label>
+<input id="adminEmail" type="email" placeholder="Admin email" required>
+<label>Password</label>
+<input id="adminPassword" type="password" placeholder="Password" required>
+<button type="submit">ADMIN LOGIN</button>
+<p id="adminMessage" class="small"></p>
+</form>
+<div id="adminDashboard" class="hidden">
+<h3>Booking Dashboard</h3>
+<div id="bookingList">Loading bookings...</div>
+<button onclick="logout()">Logout</button>
+</div>
+</section>
+
+<footer>
+<p>© 2026 BALA CAR CARE. All Rights Reserved.</p>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCalHMltecbU9woZoGkOkQeNdpu6-kjUZY",
+  authDomain: "bala-car-care.firebaseapp.com",
+  projectId: "bala-car-care",
+  storageBucket: "bala-car-care.firebasestorage.app",
+  messagingSenderId: "177634557231",
+  appId: "1:177634557231:web:7873b6334d02cd02bf75da",
+  measurementId: "G-DYHCBG5129"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const ADMIN_UID = "nU93UK9MtxY0lFZKo9bgG50ufy73";
+
+document.getElementById("bookingForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const message = document.getElementById("bookingMessage");
+  message.textContent = "Submitting your booking...";
+
+  try {
+    await db.collection("booking").add({
+      name: document.getElementById("customerName").value,
+      phone: document.getElementById("phone").value,
+      vehicle: document.getElementById("vehicle").value,
+      vehicleType: document.getElementById("vehicleType").value,
+      service: document.getElementById("service").value,
+      date: document.getElementById("date").value,
+      time: document.getElementById("time").value,
+      notes: document.getElementById("notes").value,
+      status: "pending",
+      createdAt: new Date().toISOString()
+    });
+    message.textContent = "Booking submitted successfully!";
+    this.reset();
+  } catch(error) {
+    message.textContent = "Booking setup is not complete yet. Please contact us by phone.";
+    console.error(error);
+  }
+});
+
+document.getElementById("adminForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const message = document.getElementById("adminMessage");
+  message.textContent = "Logging in...";
+
+  try {
+    const result = await auth.signInWithEmailAndPassword(
+      document.getElementById("adminEmail").value,
+      document.getElementById("adminPassword").value
+    );
+
+    if(result.user.uid !== ADMIN_UID){
+      await auth.signOut();
+      message.textContent = "Not authorised as admin.";
+      return;
+    }
+
+    message.textContent = "Login successful.";
+    document.getElementById("adminDashboard").classList.remove("hidden");
+    loadBookings();
+  } catch(error) {
+    message.textContent = "Login failed. Please check your details.";
+  }
+});
+
+async function loadBookings(){
+  const list = document.getElementById("bookingList");
+  list.textContent = "Loading...";
+  try {
+    const snapshot = await db.collection("booking").orderBy("createdAt","desc").get();
+    list.innerHTML = "";
+    if(snapshot.empty){list.textContent = "No bookings yet.";return;}
+
+    snapshot.forEach(doc => {
+      const b = doc.data();
+      const item = document.createElement("div");
+      item.className = "card";
+      item.style.margin = "12px 0";
+      const title = document.createElement("h3");
+      title.textContent = b.name || "Customer";
+      const details = document.createElement("p");
+      details.textContent = "Phone: "+(b.phone||"")+" | Vehicle: "+(b.vehicle||"")+" | Service: "+(b.service||"")+" | Date: "+(b.date||"")+" | Time: "+(b.time||"")+" | Status: "+(b.status||"pending");
+      item.append(title,details);
+      list.appendChild(item);
+    });
+  } catch(error) {
+    list.textContent = "Could not load bookings.";
+  }
+}
+
+function logout(){
+  auth.signOut();
+  document.getElementById("adminDashboard").classList.add("hidden");
+}
+</script>
+
+</body>
+</html>
